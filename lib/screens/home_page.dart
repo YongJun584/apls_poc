@@ -15,7 +15,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final HomeController _controller = HomeController();
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -24,22 +23,9 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  void _openHotel(Hotel hotel) {
-    if (!_controller.isBookable(hotel.hotelId)) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => BookingDetailsPage(hotelId: hotel.hotelId)),
-    );
-  }
-
-  void _openMyBookings() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const MyBookingsPage()),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final hotels = _controller.filteredHotels;
+    final hotels = homeController.filteredHotels;
 
     return Scaffold(
       backgroundColor: kWhite,
@@ -68,8 +54,9 @@ class _HomePageState extends State<HomePage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.account_circle_outlined, color: kBlack),
-            tooltip: 'My Bookings',
-            onPressed: _openMyBookings,
+            onPressed: () =>  Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const MyBookingsPage()),
+            ),
           ),
         ],
       ),
@@ -80,14 +67,14 @@ class _HomePageState extends State<HomePage> {
             child: TextField(
               controller: _searchController,
               textInputAction: TextInputAction.search,
-              onChanged: (value) => setState(() => _controller.updateQuery(value)),
-              onSubmitted: (value) => setState(() => _controller.updateQuery(value)),
+              onChanged: (value) => setState(() => homeController.updateQuery(value)),
+              onSubmitted: (value) => setState(() => homeController.updateQuery(value)),
               decoration: InputDecoration(
                 hintText: 'Search a hotel name',
-                prefixIcon: const Icon(Icons.search, color: kGray),
+                prefixIcon:  Icon(Icons.search, color: kGray),
                 filled: true,
                 fillColor: kLightGray.withValues(alpha: 0.3),
-                contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                contentPadding: EdgeInsets.symmetric(vertical: 0),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide.none,
@@ -97,7 +84,7 @@ class _HomePageState extends State<HomePage> {
           ),
           Expanded(
             child: hotels.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
                       '검색 결과가 없습니다.',
                       style: TextStyle(color: kGray),
@@ -111,8 +98,13 @@ class _HomePageState extends State<HomePage> {
                       final hotel = hotels[index];
                       return _HotelListItem(
                         hotel: hotel,
-                        isBookable: _controller.isBookable(hotel.hotelId),
-                        onBookTap: () => _openHotel(hotel),
+                        isBookable: homeController.isBookable(hotel.hotelId),
+                        onBookTap: () {
+                          if (!homeController.isBookable(hotel.hotelId)) return;
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => BookingDetailsPage(hotelId: hotel.hotelId)),
+                          );
+                        }
                       );
                     },
                   ),

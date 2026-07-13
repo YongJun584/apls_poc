@@ -9,8 +9,7 @@ class MyBookingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = MyBookingsController();
-    final bookings = controller.bookings;
+    final bookings = myBookingsController.bookings;
 
     return Scaffold(
       backgroundColor: kWhite,

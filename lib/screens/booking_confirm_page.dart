@@ -75,7 +75,7 @@ class _BookingConfirmPageState extends State<BookingConfirmPage> {
 
     if (confirmed != true || !mounted) return;
 
-    AppData.bookings.add(_controller.buildBooking());
+    appData.bookings.add(_controller.buildBooking());
     updateScreen();
 
     if (!mounted) return;

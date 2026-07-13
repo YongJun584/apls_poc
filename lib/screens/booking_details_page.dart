@@ -6,9 +6,8 @@ import '../utils.dart';
 import 'booking_confirm_page.dart';
 
 class BookingDetailsPage extends StatefulWidget {
-  final int hotelId;
-
   const BookingDetailsPage({super.key, required this.hotelId});
+  final int hotelId;
 
   @override
   State<BookingDetailsPage> createState() => _BookingDetailsPageState();
@@ -27,83 +26,46 @@ class _BookingDetailsPageState extends State<BookingDetailsPage> {
   Widget build(BuildContext context) {
     final detail = _controller.detail;
 
-    return Scaffold(
-      backgroundColor: kWhite,
-      appBar: AppBar(
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
         backgroundColor: kWhite,
-        elevation: 0.5,
-        foregroundColor: kBlack,
-        title: const Text('Booking'),
-      ),
-      body: Column(
-        children: [
-          Row(
-            children: [
-              _TabButton(
-                label: 'Guest reviews',
-                selected: _controller.tabIndex == 0,
-                onTap: () => setState(() => _controller.selectTab(0)),
-              ),
-              _TabButton(
-                label: 'Room selection',
-                selected: _controller.tabIndex == 1,
-                onTap: () => setState(() => _controller.selectTab(1)),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20),
-            child: Text(
-              detail.hotelName,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        appBar: AppBar(
+          backgroundColor: kWhite,
+          elevation: 0.5,
+          foregroundColor: kBlack,
+          title: const Text('Booking'),
+        ),
+        body: Column(
+          children: [
+            TabBar(
+              labelColor: kRed,
+              unselectedLabelColor: kGray,
+              indicatorColor: kRed,
+              labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
+              tabs: const [
+                Tab(text: 'Guest reviews'),
+                Tab(text: 'Room selection'),
+              ],
             ),
-          ),
-          Expanded(
-            child: _controller.tabIndex == 0
-                ? _GuestReviewsTab(detail: detail)
-                : _RoomSelectionTab(detail: detail),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TabButton extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _TabButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: selected ? kRed : kLightGray,
-                width: 2,
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Text(
+                detail.hotelName,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
             ),
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: selected ? kRed : kGray,
-              fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _GuestReviewsTab(detail: detail),
+                  _RoomSelectionTab(detail: detail),
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

@@ -5,17 +5,17 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../models/booking.dart';
 import '../models/hotel.dart';
 
-class AppData {
-  AppData._();
+final appData = AppData();
 
-  static List<Hotel> hotels = [];
-  static final Map<int, HotelDetail> hotelDetails = {};
-  static final List<Booking> bookings = [];
+class AppData {
+  List<Hotel> hotels = [];
+  final Map<int, HotelDetail> hotelDetails = {};
+  final List<Booking> bookings = [];
 
   /// Hotels with a Booking Details page implemented.
-  static const List<int> bookableHotelIds = [1000, 1008];
+  final List<int> bookableHotelIds = [1000, 1008];
 
-  static Future<void> load() async {
+  Future<void> load() async {
     final hotelsRaw = await rootBundle.loadString('media-files/data/hotels.json');
     final hotelsJson = jsonDecode(hotelsRaw) as List;
     hotels = hotelsJson

@@ -6,7 +6,7 @@ import 'utils.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await AppData.load();
+  await appData.load();
   runApp(const MyApp());
 }
 
